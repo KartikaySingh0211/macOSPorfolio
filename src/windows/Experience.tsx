@@ -67,7 +67,7 @@ const Experience = () => {
 		<>
 			<div id="window-header">
 				<WindowControls target="experience" />
-				<h2>Work Experience</h2>
+				<h2>Experience & Education</h2>
 			</div>
 
 			<div className="experience-container" ref={containerRef}>

@@ -92,32 +92,31 @@ const blogPosts = [
 const techStack = [
 	{
 		category: "Frontend",
-		items: ["React", "Next.js", "TypeScript"],
+		items: ["React", "Next.js", "TypeScript", "JavaScript", "HLS.js"],
 	},
 	{
 		category: "State Management",
 		items: ["Redux", "RTK Query", "TanStack Query", "Zustand"],
 	},
-	// {
-	// 	category: "Mobile",
-	// 	items: ["React Native", "Expo"],
-	// },
-
 	{
 		category: "Backend",
-		items: ["Node.js", "NestJS", "Hono", "REST APIs"],
+		items: ["Node.js", "NestJS", "REST APIs"],
 	},
 	{
 		category: "Database",
-		items: ["MongoDB", "PostgreSQL"],
+		items: ["PostgreSQL", "Redis", "Drizzle ORM", "Prisma ORM"],
 	},
 	{
-		category: "ORMs",
-		items: ["Prisma", "Mongoose"],
+		category: "Languages",
+		items: ["Java", "Python", "SQL", "Rust"],
 	},
 	{
 		category: "Tools",
-		items: ["Git", "GitHub", "Docker", "Postman", "VS Code"],
+		items: ["AWS", "Docker", "Cloudflare R2", "GitHub Actions", "FFmpeg"],
+	},
+	{
+		category: "AI Tools",
+		items: ["GitHub Copilot", "Codex", "Claude Code", "Cursor"],
 	},
 ];
 
@@ -134,21 +133,21 @@ const socials = [
 		text: "LinkedIn",
 		icon: "/icons/linkedin.svg",
 		bg: "#05b6f6",
-		link: "https://linkedin.com/in/kartikaysingh0211",
+		link: "https://www.linkedin.com/in/kartikaysingh0211",
 	},
 ];
 
 const experiences = [
 	{
-		title: "Technical Lead",
-		company_name: "VITrendz",
-		icon: "/icons/vitrendz.png",
-		iconBg: "#383E56",
-		date: "November 2024 - Present",
+		title: "Software Engineering Intern",
+		company_name: "Motherson Technology Services Ltd.",
+		icon: "/icons/motherson.png",
+		iconBg: "#FFFFFF",
+		date: "May 2026 - June 2026",
 		points: [
-			"Led development of the Hostels platform, a full-stack student-facing system for browsing hostels, blocks, and room-level details.",
-			"Designed frontend routing structure and database schemas to support hierarchical hostel, block, and room views.",
-			"Owned feature delivery and coordinated contributions across multiple developers through planning and code reviews.",
+			"Refactored and modularized an enterprise AI chatbot frontend into reusable React components.",
+			"Separated API communication into dedicated service layers to improve debugging and future development.",
+			"Resolved frontend issues for an AI chatbot platform deployed across multiple subsidiary companies.",
 		],
 	},
 	{
@@ -168,13 +167,11 @@ const experiences = [
 		company_name: "Warmpawz",
 		icon: "/icons/warmpawz.jpg",
 		iconBg: "#1F2937",
-		date: "December 2025 - Present",
+		date: "December 2025 - February 2026",
 		points: [
-			"Owning frontend system design for a multi-persona, production platform supporting both web and mobile applications.",
-			"Architected frontend flows for customers, vendors, and admins across multiple service categories.",
-			"Defined frontend architecture using React and Next.js with focus on scalable routing and performance.",
-			"Optimized state management using TanStack Query and Zustand, reducing unnecessary re-renders and improving UI responsiveness.",
-			"Improved frontend performance through route-based data fetching and request deferral while contributing to AWS serverless architecture planning.",
+			"Designed frontend workflows supporting three or more user personas across web and mobile platforms.",
+			"Built scalable frontend architecture using React, Next.js, TanStack Query, and Zustand.",
+			"Optimized state management to improve responsiveness and reduce unnecessary re-renders.",
 		],
 	},
 ];
@@ -182,13 +179,13 @@ const experiences = [
 export const socialMedia = [
 	{
 		id: 1,
-		img: "/git.svg",
+		img: "/icons/github.svg",
 		link: "https://github.com/KartikaySingh0211",
 	},
 	{
 		id: 2,
-		img: "/link.svg",
-		link: "www.linkedin.com/in/kartikaysingh0211",
+		img: "/icons/linkedin.svg",
+		link: "https://www.linkedin.com/in/kartikaysingh0211",
 	},
 ];
 
@@ -209,49 +206,96 @@ const WORK_LOCATION = {
 	icon: "/icons/work.svg",
 	kind: "folder",
 	children: [
-		// ▶ Project 1 — Campus Marketplace Platform
-		// {
-		// 	id: 5,
-		// 	name: "Campus Marketplace Platform",
-		// 	icon: "/images/folder.png",
-		// 	kind: "folder",
-		// 	position: "top-10 left-5",
-		// 	windowPosition: "top-[5vh] left-5",
-		// 	children: [
-		// 		{
-		// 			id: 1,
-		// 			name: "overview.txt",
-		// 			icon: "/images/txt.png",
-		// 			kind: "file",
-		// 			fileType: "txt",
-		// 			position: "top-5 left-10",
-		// 			description: [
-		// 				"Campus Marketplace Platform is a scalable system designed to support buying and selling within a campus ecosystem.",
-		// 				"It supports buyer–seller–admin workflows including listings, search, filters, chat, moderation, and role-based access control.",
-		// 				"The platform is built using a monorepo architecture with Next.js on the frontend and NestJS on the backend.",
-		// 				"The system focuses on performance, clean separation of concerns, and long-term scalability.",
-		// 			],
-		// 		},
-		// 		{
-		// 			id: 2,
-		// 			name: "marketplace.png",
-		// 			icon: "/images/image.png",
-		// 			kind: "file",
-		// 			fileType: "img",
-		// 			position: "top-52 right-80",
-		// 			imageUrl: "/images/logo.png",
-		// 		},
-		// 	],
-		// },
-
-		// ▶ Project 2 — Diversity Assam
+		{
+			id: 5,
+			name: "DriftGuard – Migration Control Plane",
+			icon: "/images/folder.png",
+			kind: "folder",
+			position: "top-8 left-8",
+			windowPosition: "top-[11vh] left-[2vw]",
+			children: [
+				{
+					id: 1,
+					name: "driftguard.txt",
+					icon: "/images/txt.png",
+					kind: "file",
+					fileType: "txt",
+					position: "top-5 left-10",
+					description: [
+						"DriftGuard is a self-hostable shadow and canary migration verifier built with NestJS, Next.js, TypeScript, PostgreSQL, Rust, Python, and Docker.",
+						"It correlates HTTP semantic differences with database mutation drift using a shared trace key.",
+						"The reverse proxy uses bounded queues, hard candidate timeouts, and HMAC-SHA256 write-path isolation while maintaining 14.35 ms baseline p99 latency during a 2,000 ms candidate stall.",
+						"It implements multiset row matching, a drift-first Gate FSM, PostgreSQL advisory locking, LISTEN/NOTIFY collection, a 9,000-request load benchmark, 14 ADRs, and CI across 264 unit tests and 27 PostgreSQL tests.",
+					],
+				},
+				{
+					id: 2,
+					name: "GitHub",
+					icon: "/images/safari.png",
+					kind: "file",
+					fileType: "url",
+					href: "https://github.com/KartikaySingh0211/DriftGuard",
+					position: "top-10 right-20",
+				},
+				{
+					id: 3,
+					name: "driftguard.png",
+					icon: "/images/image.png",
+					kind: "file",
+					fileType: "img",
+					position: "top-52 right-80",
+					imageUrl: "/images/project-1.png",
+				},
+			],
+		},
+		{
+			id: 8,
+			name: "Vedora – Video Infrastructure",
+			icon: "/images/folder.png",
+			kind: "folder",
+			position: "top-8 left-44",
+			windowPosition: "top-[36vh] left-[2vw]",
+			children: [
+				{
+					id: 1,
+					name: "vedora.txt",
+					icon: "/images/txt.png",
+					kind: "file",
+					fileType: "txt",
+					position: "top-5 right-10",
+					description: [
+						"Vedora is a developer-first video infrastructure platform built with NestJS, Next.js, TypeScript, PostgreSQL, Drizzle ORM, Redis, Docker, and Cloudflare R2.",
+						"It supports direct-to-cloud multipart uploads using presigned URLs and an asynchronous Redis-backed processing pipeline with FFmpeg for multi-resolution HLS streams.",
+						"Core features include API-key authentication, a reusable TypeScript SDK, embeddable HLS.js playback, adaptive renditions, and viewer analytics.",
+					],
+				},
+				{
+					id: 2,
+					name: "vedora.github",
+					icon: "/images/safari.png",
+					kind: "file",
+					fileType: "url",
+					href: "https://github.com/KartikaySingh0211/vedora",
+					position: "top-10 left-20",
+				},
+				{
+					id: 3,
+					name: "vedora.png",
+					icon: "/images/image.png",
+					kind: "file",
+					fileType: "img",
+					position: "top-52 left-80",
+					imageUrl: "/images/project-2.png",
+				},
+			],
+		},
 		{
 			id: 6,
 			name: "Diversity Assam – Live Platform",
 			icon: "/images/folder.png",
 			kind: "folder",
-			position: "top-40 right-80",
-			windowPosition: "top-[10vh] left-30",
+			position: "top-8 left-80",
+			windowPosition: "top-[23.5vh] left-[2vw]",
 			children: [
 				{
 					id: 1,
@@ -287,49 +331,6 @@ const WORK_LOCATION = {
 				},
 			],
 		},
-
-		// ▶ Project 3 — Signature Asia
-		{
-			id: 7,
-			name: "Signature Asia – Production Website",
-			icon: "/images/folder.png",
-			kind: "folder",
-			position: "top-10 left-80",
-			windowPosition: "top-[33vh] left-7",
-			children: [
-				{
-					id: 1,
-					name: "project.txt",
-					icon: "/images/txt.png",
-					kind: "file",
-					fileType: "txt",
-					position: "top-5 left-10",
-					description: [
-						"Signature Asia is a production-grade client website built with a focus on performance and maintainability.",
-						"The site uses reusable components, responsive layouts, and SEO optimization to support real business needs.",
-						"The frontend is implemented using Next.js and TypeScript with clean architectural practices.",
-					],
-				},
-				{
-					id: 2,
-					name: "signatureasias.com",
-					icon: "/images/safari.png",
-					kind: "file",
-					fileType: "url",
-					href: "https://signatureasias.com/",
-					position: "top-10 right-20",
-				},
-				{
-					id: 3,
-					name: "signature.png",
-					icon: "/images/image.png",
-					kind: "file",
-					fileType: "img",
-					position: "top-52 right-80",
-					imageUrl: "/images/signature.png",
-				},
-			],
-		},
 	],
 };
 
@@ -359,10 +360,10 @@ const ABOUT_LOCATION = {
 			subtitle: "Meet the Developer Behind the Code",
 			image: "/images/me.jpg",
 			description: [
-				"Hey, I’m Kartikay 👋 — a Software Engineering student at VIT Vellore with hands-on experience building production-grade web platforms.",
-				"I focus on frontend systems and application architecture, working primarily with React and Next.js to design scalable, performance-oriented user experiences.",
-				"I’ve contributed to live platforms used by real users, collaborated across backend and database layers, and care deeply about clean abstractions, state management, and maintainable code.",
-				"When I’m not building, I’m usually refining system designs, optimizing performance bottlenecks, or thinking about how products scale beyond the UI.",
+				"Hey, I’m Kartikay 👋 — an Integrated M.Tech Software Engineering student at VIT Vellore with a CGPA of 8.36.",
+				"I build frontend systems and full-stack infrastructure, working with React, Next.js, NestJS, PostgreSQL, Redis, Docker, and cloud storage.",
+				"I’ve worked on live user-facing platforms and enterprise software, including frontend architecture, API integration, state management, and performance optimization.",
+				"When I’m not building, I’m usually working on distributed systems, migration tooling, video infrastructure, or improving developer workflows.",
 			],
 		},
 	],
@@ -381,7 +382,7 @@ const RESUME_LOCATION = {
 			icon: "/images/pdf.png",
 			kind: "file",
 			fileType: "pdf",
-			href: "https://drive.google.com/file/d/1SpGDEbAzq3nRmT6gePKLziCCRPHCBbxQ/view?usp=drive_link",
+			href: "/files/resume.pdf",
 		},
 	],
 };
