@@ -2,9 +2,9 @@ import { create } from "zustand";
 import { immer } from "zustand/middleware/immer";
 import { locations } from "../constants";
 
-type LocationRoot = (typeof locations)[keyof typeof locations];
-type LocationChild = LocationRoot["children"][number];
-type LocationSelectable = LocationRoot | LocationChild | null;
+export type LocationRoot = (typeof locations)[keyof typeof locations];
+export type LocationChild = LocationRoot["children"][number];
+export type LocationSelectable = LocationRoot | LocationChild | null;
 
 interface LocationState {
 	activeLocation: LocationSelectable;

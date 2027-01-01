@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from "react";
 import { Download } from "lucide-react";
 import { WindowControls } from "../components";
 import WindowWrapper from "../hoc/WindowWrapper";
@@ -12,6 +13,21 @@ pdfjs.GlobalWorkerOptions.workerSrc = new URL(
 ).toString();
 
 const Resume = () => {
+	const documentRef = useRef<HTMLDivElement>(null);
+	const [pageWidth, setPageWidth] = useState<number>();
+
+	useEffect(() => {
+		const element = documentRef.current;
+		if (!element) return;
+
+		const observer = new ResizeObserver(([entry]) => {
+			setPageWidth(Math.floor(entry.contentRect.width));
+		});
+		observer.observe(element);
+
+		return () => observer.disconnect();
+	}, []);
+
 	return (
 		<>
 			<div id="window-header">
@@ -26,9 +42,16 @@ const Resume = () => {
 					<Download className="icon" />
 				</a>
 			</div>
-			<Document file="/files/resume.pdf">
-				<Page pageNumber={1} renderTextLayer renderAnnotationLayer />
-			</Document>
+			<div className="resume-document" ref={documentRef}>
+				<Document file="/files/resume.pdf">
+					<Page
+						pageNumber={1}
+						width={pageWidth}
+						renderTextLayer
+						renderAnnotationLayer
+					/>
+				</Document>
+			</div>
 		</>
 	);
 };

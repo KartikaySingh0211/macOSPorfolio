@@ -111,13 +111,6 @@ const Welcome = () => {
 			<h1 ref={titleRef} className="mt-7">
 				{renderText("portfolio", "text-9xl italic font-georama")}
 			</h1>
-
-			<div className="small-screen">
-				<p>
-					This Portfolio is designed for desktop/tablet screens only. You can
-					try viewing it in desktop mode on your mobile device.
-				</p>
-			</div>
 		</section>
 	);
 };

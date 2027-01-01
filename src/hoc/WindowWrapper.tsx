@@ -1,23 +1,24 @@
-import { useRef, type ComponentType, useLayoutEffect } from "react";
+import { useRef, type ComponentType } from "react";
 import useWindowStore from "../store/window";
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { Draggable } from "gsap/Draggable";
+import { WINDOW_CONFIG } from "../constants";
 
-const WindowWrapper = (Component: ComponentType<any>, windowKey: string) => {
-	const Wrapped = (props: any) => {
-		const { focusWindow, windows } = useWindowStore() as {
-			focusWindow: (key: string) => void;
-			windows: Record<string, { isOpen: boolean; zIndex: number }>;
-		};
+type WindowKey = keyof typeof WINDOW_CONFIG;
+
+const WindowWrapper = <Props extends object>(
+	Component: ComponentType<Props>,
+	windowKey: WindowKey,
+) => {
+	const Wrapped = (props: Props) => {
+		const { focusWindow, windows } = useWindowStore();
 		const { isOpen, zIndex } = windows[windowKey];
 		const ref = useRef<HTMLElement | null>(null);
 
 		useGSAP(() => {
 			const el = ref.current;
 			if (!el || !isOpen) return;
-
-			el.style.display = "block";
 
 			gsap.fromTo(
 				el,
@@ -37,20 +38,20 @@ const WindowWrapper = (Component: ComponentType<any>, windowKey: string) => {
 			if (!el) return;
 
 			const [instance] = Draggable.create(el, {
+				trigger: el.querySelector<HTMLElement>("#window-header") ?? el,
 				onPress: () => focusWindow(windowKey),
 			});
 
 			return () => instance.kill();
 		}, []);
 
-		useLayoutEffect(() => {
-			const el = ref.current;
-			if (!el) return;
-			el.style.display = isOpen ? "block" : "none";
-		}, [isOpen]);
-
 		return (
-			<section id={windowKey} ref={ref} style={{ zIndex }} className="absolute">
+			<section
+				id={windowKey}
+				ref={ref}
+				style={{ zIndex, display: isOpen ? undefined : "none" }}
+				className={isOpen ? "absolute window-open" : "absolute"}
+			>
 				<Component {...props} />
 			</section>
 		);

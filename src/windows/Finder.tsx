@@ -5,35 +5,47 @@ import { locations } from "../constants";
 import useLocationStore from "../store/location";
 import clsx from "clsx";
 import useWindowStore from "../store/window";
+import type {
+	LocationChild,
+	LocationRoot,
+	LocationSelectable,
+} from "../store/location";
 
 const Finder = () => {
 	const { activeLocation, setActiveLocation } = useLocationStore();
 	const { openWindow } = useWindowStore();
 
-	const hasChildren = (loc: any): loc is { children: any[] } =>
+	const hasChildren = (loc: LocationSelectable): loc is LocationRoot =>
 		Boolean(loc && "children" in loc && Array.isArray(loc.children));
 
-	const openItem = (item: any) => {
-		if (item.fileType === "pdf") return openWindow("resume");
-		if (item.kind === "folder") return setActiveLocation(item);
-		if (["fig", "url"].includes(item.fileType) && item.href) {
+	const openItem = (item: LocationChild) => {
+		if ("fileType" in item && item.fileType === "pdf")
+			return openWindow("resume");
+		if ("kind" in item && item.kind === "folder")
+			return setActiveLocation(item);
+		if (
+			"fileType" in item &&
+			["fig", "url"].includes(item.fileType) &&
+			"href" in item &&
+			item.href
+		) {
 			return window.open(item.href, "_blank");
 		}
-		if (item.fileType === "txt") return openWindow("txtfile", item);
-		if (item.fileType === "img") return openWindow("imgfile", item);
-		const key = `${item.fileType}file` as keyof typeof openWindow extends never
-			? never
-			: Parameters<typeof openWindow>[0];
-		openWindow(key, item);
+		if ("fileType" in item && item.fileType === "txt")
+			return openWindow("txtfile", item);
+		if ("fileType" in item && item.fileType === "img")
+			return openWindow("imgfile", item);
 	};
 
-	const renderList = (name: string, items: any[]) => (
+	const renderList = (
+		name: string,
+		items: (LocationRoot | LocationChild)[],
+	) => (
 		<div>
 			<h3>{name}</h3>
 			{items.map((item) => (
-				<ul>
+				<ul key={item.id}>
 					<li
-						key={item.id}
 						onClick={() => setActiveLocation(item)}
 						className={clsx(
 							item.id === activeLocation?.id ? "active" : "not-active",
@@ -60,10 +72,10 @@ const Finder = () => {
 				</div>
 				<ul className="content">
 					{(hasChildren(activeLocation) ? activeLocation.children : []).map(
-						(item: any) => (
+						(item) => (
 							<li
 								key={item.id}
-								className={item.position}
+								className={"position" in item ? item.position : undefined}
 								onClick={() => openItem(item)}
 							>
 								<img src={item.icon} alt={item.name} />
