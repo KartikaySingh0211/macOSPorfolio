@@ -872,12 +872,12 @@ body {
 				z-index: 1200;
 				right: 0;
 				bottom: max(0.5rem, env(safe-area-inset-bottom));
-				left: 0;
+				left: 50%;
 				display: block;
-				width: fit-content;
+				width: max-content;
 				max-width: calc(100vw - 1rem);
-				margin-inline: auto;
-				transform: none;
+				margin: 0;
+				transform: translateX(-50%);
 				translate: none;
 			}
 
@@ -937,6 +937,16 @@ body {
 			#window-controls > div {
 				width: 0.8rem;
 				height: 0.8rem;
+			}
+
+			#window-controls .close {
+				width: 1.5rem;
+				height: 1.5rem;
+			}
+
+			#window-controls .close svg {
+				width: 0.75rem;
+				height: 0.75rem;
 			}
 
 			#finder > .bg-white {

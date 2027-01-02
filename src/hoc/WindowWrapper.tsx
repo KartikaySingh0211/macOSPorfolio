@@ -39,6 +39,7 @@ const WindowWrapper = <Props extends object>(
 
 			const [instance] = Draggable.create(el, {
 				trigger: el.querySelector<HTMLElement>("#window-header") ?? el,
+				dragClickables: false,
 				onPress: () => focusWindow(windowKey),
 			});
 
